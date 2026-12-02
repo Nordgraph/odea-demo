@@ -223,6 +223,38 @@ html.is-loading body { overflow: hidden; }
 .cursor-glow.on { opacity: 1; }
 @media (pointer: coarse) { .cursor-glow { display: none; } }
 
+/* ---------- Карусель банок на телефоне ---------- */
+.cans-ui { display: none; }
+@media (max-width: 760px) {
+  .hero .cans-scroll { margin-top: 18px; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
+  .hero .cans { padding: 0; }
+  .hero .can { margin: 0 calc((100vw - 216px) / 2); scroll-snap-align: center; scroll-snap-stop: always; height: 520px; }
+  .hero .can-vis { transform: scale(.78); transform-origin: 108px 0; }
+  .hero .can-info { top: 372px; height: auto; padding: 20px 0 8px; text-align: center; }
+  .hero .can-tick { left: 50%; margin-left: -14px; }
+  .hero .can p { height: auto; padding-top: 4px; }
+  .hero .price { justify-content: center; padding-top: 10px; }
+  .hero .can-add { display: none; }
+  .hero { padding-bottom: 72px; }
+  .cans-ui { display: flex; justify-content: center; position: relative; z-index: 3; margin-top: 40px; }
+  .cu-btn { position: absolute; top: calc(100% + 18px + 150px); width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-2); background: color-mix(in srgb, var(--bg) 70%, transparent); backdrop-filter: blur(6px); color: var(--fg); display: grid; place-items: center; transition: opacity .2s, transform .15s; }
+  #cuPrev { left: max(14px, env(safe-area-inset-left, 0px)); }
+  #cuNext { right: max(14px, env(safe-area-inset-right, 0px)); }
+  .cu-btn:active { transform: scale(.9); }
+  .cu-btn:disabled { opacity: 0; pointer-events: none; }
+  .cu-btn svg { width: 18px; height: 18px; }
+  .cu-mid { display: flex; flex-direction: column-reverse; align-items: center; gap: 10px; min-width: 0; }
+  .cu-dots { display: flex; gap: 6px; }
+  .cu-dots i { width: 6px; height: 6px; border-radius: 3px; background: var(--line-3); transition: width .3s cubic-bezier(.2,.8,.2,1), background-color .3s; }
+  .cu-dots i.on { width: 22px; background: var(--accent); }
+  .cu-hint { color: var(--muted); font-size: 13px; white-space: nowrap; transition: opacity .4s, height .4s; }
+  .cans-ui.used .cu-hint { opacity: 0; }
+  .cu-arr { display: inline-block; color: var(--accent); animation: nudgeL 1.6s ease-in-out infinite; }
+  .cu-arr.r { animation-name: nudgeR; }
+  @keyframes nudgeL { 0%, 100% { transform: none; } 50% { transform: translateX(-4px); } }
+  @keyframes nudgeR { 0%, 100% { transform: none; } 50% { transform: translateX(4px); } }
+}
+
 /* ---------- Переключатель версий ---------- */
 .switch { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 85; display: flex; gap: 4px; padding: 5px; border-radius: 999px;
   background: rgba(22,24,26,.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 14px 40px -14px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.08); }
@@ -344,6 +376,14 @@ html.is-loading body { overflow: hidden; }
       </div>
     </div>
 
+    <div class="cans-ui">
+      <button type="button" class="cu-btn" id="cuPrev" aria-label="Предыдущий мяч"><svg viewBox="0 0 18 18" fill="none"><path d="M11.25 4.5 6.75 9l4.5 4.5" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <div class="cu-mid">
+        <div class="cu-dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="cu-hint"><span class="cu-arr">‹</span> Листайте, чтобы выбрать мяч <span class="cu-arr r">›</span></span>
+      </div>
+      <button type="button" class="cu-btn" id="cuNext" aria-label="Следующий мяч"><svg viewBox="0 0 18 18" fill="none"><path d="M6.75 4.5 11.25 9l-4.5 4.5" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    </div>
     <div class="cans-scroll" id="balls">
       <div class="cans">
         <button type="button" class="can" style="--glow:#b98a3a;--tick:#c9a45c" data-name="ELITE">
@@ -525,6 +565,34 @@ html.is-loading body { overflow: hidden; }
   var toast = document.getElementById('toast'), tt;
   function say(msg) { toast.textContent = msg; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('show'); }, 2600); }
 
+  // Карусель банок на телефоне
+  (function () {
+    var sc = document.querySelector('.cans-scroll'), ui = document.querySelector('.cans-ui');
+    if (!sc || !ui) return;
+    var dots = ui.querySelectorAll('.cu-dots i'), prev = document.getElementById('cuPrev'), next = document.getElementById('cuNext'), start = null;
+    var phone = function () { return matchMedia('(max-width: 760px)').matches; };
+    function idx() { return Math.round(sc.scrollLeft / sc.clientWidth); }
+    function sync() {
+      if (!phone()) return; var i = idx();
+      dots.forEach(function (d, k) { d.classList.toggle('on', k === i); });
+      prev.disabled = i === 0; next.disabled = i === dots.length - 1;
+      if (start === null) start = i; else if (i !== start) ui.classList.add('used');
+    }
+    sc.addEventListener('scroll', sync, { passive: true });
+    prev.addEventListener('click', function () { sc.scrollTo({ left: (idx() - 1) * sc.clientWidth, behavior: 'smooth' }); });
+    next.addEventListener('click', function () { sc.scrollTo({ left: (idx() + 1) * sc.clientWidth, behavior: 'smooth' }); });
+    sync();
+    // один раз «подталкиваем» банки, чтобы было понятно, что их можно листать
+    if ('IntersectionObserver' in window && window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var io = new IntersectionObserver(function (en) {
+        if (!en[0].isIntersecting || !phone() || ui.classList.contains('used')) return;
+        io.disconnect();
+        gsap.timeline({ delay: 1.2 }).to('.cans', { x: -70, duration: .45, ease: 'power2.out' }).to('.cans', { x: 0, duration: .7, ease: 'elastic.out(1, .55)' });
+      }, { threshold: .55 });
+      if (root.classList.contains('is-loading')) addEventListener('odea-ready', function () { io.observe(sc); }, { once: true }); else io.observe(sc);
+    }
+  })();
+
   // Корзина
   var count = 2, badge = document.getElementById('cartCount');
   document.querySelectorAll('.can').forEach(function (c) {
@@ -633,7 +701,7 @@ html.is-loading body { overflow: hidden; }
   Promise.all([counted.then(), loaded, Promise.race([document.fonts ? document.fonts.ready : 1, new Promise(function (r) { setTimeout(r, 2500); })])]).then(function () {
     buildScroll(); ScrollTrigger.refresh();
     var out = gsap.timeline({ onComplete: function () {
-      root.classList.remove('is-loading'); gsap.set('.loader, .loader-accent', { clearProps: 'all' });
+      root.classList.remove('is-loading'); gsap.set('.loader, .loader-accent', { clearProps: 'all' }); dispatchEvent(new Event('odea-ready'));
       if (lenis) lenis.start();
     } });
     out.to('.loader-in', { y: -24, opacity: 0, duration: .45, ease: 'power2.in' })
