@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<style>:root{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>ODEA — главная</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700;800&display=swap">
+<style>
+/* Макет: Figma «ODEA — главная, финал» (тёмная) и «белая финал» (светлая). Контейнер 1440, поля 64. */
+:root {
+  --bg: #000; --fg: #f2f2f0; --text-2: #bdbdbd; --muted: #8c8c8c; --muted-2: #a8a8a8; --faint: #5c5c5c;
+  --brand-mute: #4a4a4a; --placeholder: #6a6a6a; --line: #262626; --line-2: #3a3a3a; --line-3: #4a4a4a;
+  --card: #141414; --card-sub: #8e959b; --chip-bg: #f2f2f0; --chip-fg: #000; --photo-bg: #dce1e5;
+  --accent: #ef5822; --on-accent: #fff; --deal-btn: #000;
+  --card-glow: radial-gradient(ellipse 62% 58% at 50% 52%, rgba(255,255,255,.17) 0, rgba(255,255,255,.05) 55%, rgba(255,255,255,0) 75%);
+  --can-glow-op: .55; --can-shadow: rgba(0,0,0,.95); --toast-bg: #f2f2f0; --toast-fg: #000;
+  --cg: rgba(239,88,34,.11); --cg-blend: screen;
+  --font: "Geologica", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --pad: clamp(20px, 4.45vw, 64px);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
+  --bg: #fff; --fg: #0f1012; --text-2: #5a6066; --muted: #6e747a; --muted-2: #6e747a; --faint: #a3a8ad;
+  --brand-mute: #7d838a; --placeholder: #8a9096; --line: #e4e6e9; --line-2: #d5d8dc; --line-3: #c9cdd2;
+  --card: #eef0f2; --card-sub: #6e747a; --chip-bg: #0f1012; --chip-fg: #fff; --card-glow: none;
+  --can-glow-op: 0; --can-shadow: rgba(0,0,0,.28); --toast-bg: #0f1012; --toast-fg: #fff; --cg: rgba(239,88,34,.07); --cg-blend: multiply; color-scheme: light;
+} }
+:root[data-theme="light"] {
+  --bg: #fff; --fg: #0f1012; --text-2: #5a6066; --muted: #6e747a; --muted-2: #6e747a; --faint: #a3a8ad;
+  --brand-mute: #7d838a; --placeholder: #8a9096; --line: #e4e6e9; --line-2: #d5d8dc; --line-3: #c9cdd2;
+  --card: #eef0f2; --card-sub: #6e747a; --chip-bg: #0f1012; --chip-fg: #fff; --card-glow: none;
+  --can-glow-op: 0; --can-shadow: rgba(0,0,0,.28); --toast-bg: #0f1012; --toast-fg: #fff; --cg: rgba(239,88,34,.07); --cg-blend: multiply; color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { scrollbar-width: none; -ms-overflow-style: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; height: 0; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.4;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden; transition: background-color .35s ease, color .35s ease; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1440px; margin: 0 auto; padding-left: max(var(--pad), env(safe-area-inset-left, 0px)); padding-right: max(var(--pad), env(safe-area-inset-right, 0px)); }
+.light-only { display: none; }
+:root[data-theme="light"] .light-only { display: block; }
+:root[data-theme="light"] .dark-only { display: none; }
+@media (prefers-color-scheme: light) { :root:not([data-theme]) .light-only { display: block; } :root:not([data-theme]) .dark-only { display: none; } }
+
+/* ---------- Шапка ---------- */
+.header { position: relative; z-index: 5; background: var(--bg); }
+.header .wrap { height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 1px solid var(--line); }
+.logo img { width: 132px; height: 32px; }
+.nav { display: flex; gap: 36px; }
+.nav a, .tools > a, .tools > button:not(.cart) { color: var(--text-2); font-size: 15px; transition: color .2s; }
+.nav a:first-child, .nav a:hover, .tools > a:hover, .tools > button:hover { color: var(--fg); }
+.tools { display: flex; align-items: center; gap: 22px; }
+.cart { height: 40px; padding: 0 18px; border: 1px solid var(--line-2); border-radius: 20px; display: inline-flex; align-items: center; gap: 10px; font-size: 15px; transition: border-color .2s; }
+.cart:hover { border-color: var(--fg); }
+.badge { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 600; display: inline-grid; place-items: center; }
+.badge.bump { animation: bump .45s cubic-bezier(.3,1.6,.5,1); }
+@keyframes bump { 40% { transform: scale(1.35); } }
+.theme-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line-2); display: grid; place-items: center; transition: border-color .2s, transform .4s; }
+.theme-btn:hover { border-color: var(--fg); transform: rotate(25deg); }
+.theme-btn svg { width: 18px; height: 18px; }
+.burger { display: none; }
+
+/* ---------- Первый экран ---------- */
+.hero { padding-top: 72px; position: relative; overflow-x: clip; }
+.intro-word { position: absolute; left: 50%; top: calc((100vh - 80px) / 2); transform: translate(-50%, -50%); z-index: 0; opacity: 0; pointer-events: none;
+  white-space: nowrap; font-weight: 800; font-size: 15.5vw; line-height: 1; letter-spacing: -.05em; color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--fg) 24%, transparent); }
+.intro-word span { display: block; }
+.scroll-hint { position: absolute; left: 50%; top: calc(100vh - 80px - 150px); transform: translateX(-50%); z-index: 3; opacity: 0; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+.scroll-hint i { width: 1px; height: 44px; background: linear-gradient(var(--fg), transparent); transform-origin: top; animation: hint 1.8s cubic-bezier(.6,0,.2,1) infinite; }
+@keyframes hint { 0% { transform: scaleY(0); opacity: 1; } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+.hero-top, .cans-scroll { position: relative; z-index: 1; }
+@media (min-width: 1201px) { .hero-top { height: 246px; } }
+.hero-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
+.hero h1 { margin: 0; max-width: 920px; font-weight: 800; font-size: clamp(34px, 8.6vw, 86px); line-height: .95; letter-spacing: -.04em; }
+.hero h1 .ln { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
+.hero h1 .ln > span { display: block; }
+.hero-aside { width: 360px; flex: none; padding-bottom: 10px; }
+.hero-aside p { margin: 0; color: var(--text-2); font-size: 17px; line-height: 1.5; }
+.btns { display: flex; gap: 12px; padding-top: 28px; flex-wrap: wrap; }
+.btn { height: 52px; padding: 0 26px; border-radius: 26px; display: inline-flex; align-items: center; font-size: 16px; font-weight: 500; white-space: nowrap;
+  transition: transform .25s cubic-bezier(.2,.8,.2,1), background-color .2s, border-color .2s, box-shadow .25s; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0) scale(.98); }
+.btn-accent { background: var(--accent); color: #fff; }
+.btn-accent:hover { box-shadow: 0 10px 30px -8px rgba(239,88,34,.7); }
+.btn-ghost { border: 1px solid var(--line-2); }
+.btn-ghost:hover { border-color: var(--fg); }
+
+.cans-scroll { margin-top: 122px; }
+.cans { display: flex; justify-content: center; padding: 0 40px; }
+.can { position: relative; width: 216px; height: 640px; flex: none; text-align: left; display: block; }
+.can-vis { position: absolute; left: 0; top: 0; width: 216px; height: 473px; display: block; transform-origin: 108px 236px; will-change: transform; }
+.can-glow { position: absolute; left: -42px; top: 120px; width: 300px; height: 420px; border-radius: 50%;
+  background: radial-gradient(closest-side, var(--glow), transparent); opacity: var(--can-glow-op); pointer-events: none; transition: opacity .4s, transform .5s; }
+.can-img { position: absolute; left: 33px; top: 9px; width: 151px; height: 430px; object-fit: cover; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.can-shadow { position: absolute; left: 18px; top: 433px; width: 180px; height: 18px; border-radius: 50%;
+  background: radial-gradient(closest-side, var(--can-shadow), transparent 70%); transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .5s; }
+.can-info { position: absolute; left: 0; right: 0; top: 473px; height: 167px; padding: 22px 18px 34px; border-top: 1px solid var(--line); }
+.can-tick { position: absolute; left: 18px; top: -3px; width: 28px; height: 7px; border-radius: 4px; background: var(--tick); transition: width .35s cubic-bezier(.2,.8,.2,1); }
+.can h3 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: .01em; line-height: 24px; }
+.can p { margin: 0; padding-top: 6px; height: 46px; color: var(--muted-2); font-size: 15px; line-height: 20.25px; }
+.price { display: flex; align-items: baseline; gap: 7px; padding-top: 14px; }
+.price b { font-size: 20px; font-weight: 600; }
+.price s { font-size: 13px; color: var(--faint); }
+.can-add { position: absolute; right: 18px; bottom: 34px; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff;
+  display: grid; place-items: center; font-size: 20px; line-height: 1; opacity: 0; transform: scale(.6); transition: opacity .25s, transform .3s cubic-bezier(.3,1.5,.5,1); }
+.can:hover .can-img, .can:focus-visible .can-img { transform: translateY(-14px) rotate(-2deg); }
+.can:hover .can-shadow { transform: scale(.82); opacity: .7; }
+.can:hover .can-glow { transform: scale(1.12); }
+:root:not([data-theme="light"]) .can:hover .can-glow { opacity: .85; }
+.can:hover .can-tick { width: 56px; }
+.can:hover .can-add, .can:focus-visible .can-add { opacity: 1; transform: scale(1); }
+
+/* ---------- Цифры ---------- */
+.facts { display: flex; justify-content: space-between; gap: 24px; min-height: 120px; align-items: center; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.facts b { display: block; font-size: 22px; font-weight: 600; line-height: 31.9px; letter-spacing: -.01em; }
+.facts span { color: var(--muted); font-size: 14px; line-height: 20.3px; }
+
+/* ---------- Секции ---------- */
+.section { padding-top: 140px; }
+.sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
+.sec-head h2 { margin: 0; font-size: clamp(34px, 4.45vw, 64px); line-height: 1; font-weight: 700; letter-spacing: -.035em; }
+.u-link { color: var(--text-2); font-size: 16px; padding-bottom: 4px; border-bottom: 1px solid var(--line-3); transition: color .2s, border-color .2s; white-space: nowrap; }
+.u-link:hover { color: var(--fg); border-color: var(--fg); }
+
+.cats { margin-top: 48px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.cat { position: relative; border-radius: 28px; overflow: hidden; background: var(--card-glow), var(--card); aspect-ratio: 316 / 340; display: block; isolation: isolate; }
+.cat.big { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+.cat img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+.cat:hover img { transform: scale(1.05); }
+.cat h3 { margin: 0; position: absolute; left: 32px; top: 28px; font-size: 26px; font-weight: 600; letter-spacing: -.01em; line-height: 1.27; }
+.cat small { position: absolute; left: 32px; top: 64px; color: var(--card-sub); font-size: 14px; }
+.cat .arrow { position: absolute; right: 24px; top: 26px; width: 36px; height: 36px; border-radius: 50%; background: var(--chip-bg); color: var(--chip-fg);
+  display: grid; place-items: center; opacity: 0; transform: translate(-6px, 6px); transition: opacity .3s, transform .3s; }
+.cat:hover .arrow { opacity: 1; transform: none; }
+.chips { position: absolute; left: 32px; right: 32px; bottom: 32px; display: flex; justify-content: space-between; }
+.chip { height: 44px; padding: 0 20px; border-radius: 22px; background: var(--chip-bg); color: var(--chip-fg); display: inline-flex; align-items: center; font-size: 16px; font-weight: 500; transition: transform .25s; }
+.chip:hover { transform: translateY(-2px); }
+
+.about { display: grid; grid-template-columns: 520px 1fr; gap: 80px; align-items: center; }
+.about-photo { border-radius: 28px; overflow: hidden; background: var(--photo-bg); aspect-ratio: 520 / 600; }
+.about-photo img { width: 100%; height: 100%; object-fit: cover; }
+.about h3 { margin: 0; max-width: 700px; font-size: clamp(30px, 3.34vw, 48px); line-height: 1.06; font-weight: 700; letter-spacing: -.03em; text-wrap: balance; }
+.about p { margin: 0; padding-top: 28px; max-width: 620px; color: var(--text-2); font-size: 18px; line-height: 1.6; }
+.brands { display: flex; flex-wrap: wrap; gap: 12px 44px; padding-top: 48px; }
+.brands span { color: var(--brand-mute); font-size: clamp(24px, 2.4vw, 34px); font-weight: 700; letter-spacing: -.02em; transition: color .25s; }
+.brands span:hover { color: var(--fg); }
+
+.deal { position: relative; overflow: hidden; border-radius: 32px; background: var(--accent); color: #fff; min-height: 500px; padding: 64px; }
+.deal h3 { margin: 0; position: relative; max-width: 620px; font-size: clamp(38px, 4.45vw, 64px); line-height: .98; font-weight: 800; letter-spacing: -.04em; }
+.deal ul { list-style: none; margin: 0; padding: 40px 0 0; display: flex; gap: 40px; position: relative; }
+.deal li { width: 230px; }
+.deal li b { display: block; font-size: 18px; font-weight: 600; line-height: 27px; padding-bottom: 4px; }
+.deal li span { color: rgba(255,255,255,.88); font-size: 15px; line-height: 22.5px; }
+.deal .btn { margin-top: 40px; background: var(--deal-btn); color: #fff; position: relative; }
+.deal .btn:hover { box-shadow: 0 12px 30px -10px rgba(0,0,0,.6); }
+.deal-lines { position: absolute; left: 672px; top: 0; width: 640px; height: 500px; pointer-events: none; }
+.deal-cans { position: absolute; left: 672px; top: 0; width: 640px; height: 500px; pointer-events: none; }
+.deal-can { position: absolute; }
+.deal-can img { width: 100%; height: 100%; object-fit: cover; transform-origin: 0 0; transform: rotate(var(--rot)); }
+
+.journal { margin-top: 48px; display: grid; grid-template-columns: 760fr 504fr; gap: 48px; }
+.post-main .ph { border-radius: 28px; overflow: hidden; aspect-ratio: 760 / 470; }
+.post-main .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+.post-main:hover .ph img { transform: scale(1.04); }
+.date { display: block; color: var(--muted); font-size: 13px; }
+.post-main .date { padding-top: 24px; }
+.post-main h4 { margin: 0; padding-top: 16px; max-width: 640px; font-size: clamp(26px, 2.5vw, 36px); line-height: 1.12; font-weight: 600; letter-spacing: -.015em; }
+.post-main p { margin: 0; padding-top: 14px; max-width: 560px; color: var(--muted); font-size: 17px; line-height: 1.55; }
+.posts { display: flex; flex-direction: column; gap: 32px; }
+.post { display: block; padding-top: 24px; border-top: 1px solid var(--line-2); }
+.post h4 { margin: 0; padding-top: 16px; max-width: 380px; font-size: 26px; line-height: 1.2; font-weight: 600; letter-spacing: -.015em; transition: color .2s; }
+.post p { margin: 0; padding-top: 14px; max-width: 380px; color: var(--muted); font-size: 15px; line-height: 1.55; }
+.post:hover h4, .post-main:hover h4 { color: var(--accent); }
+
+/* ---------- Подвал ---------- */
+.footer { margin-top: 160px; }
+.footer-in { padding-top: 56px; border-top: 1px solid var(--line); }
+.foot-row { display: flex; justify-content: space-between; gap: 40px; }
+.sub h5 { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -.015em; }
+.sub p { margin: 0; padding-top: 8px; color: var(--muted); font-size: 15px; }
+.sub form { margin-top: 24px; width: min(460px, 100%); height: 56px; border: 1px solid var(--line-2); border-radius: 28px; padding: 0 6px 0 24px; display: flex; align-items: center; gap: 12px; transition: border-color .2s; }
+.sub form:focus-within { border-color: var(--fg); }
+.sub input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: var(--fg); font: inherit; font-size: 15px; }
+.sub input::placeholder { color: var(--placeholder); }
+.sub form button { height: 44px; padding: 0 22px; border-radius: 22px; background: var(--chip-bg); color: var(--chip-fg); font-size: 15px; font-weight: 500; white-space: nowrap; }
+.cols { display: flex; gap: 80px; }
+.cols h6 { margin: 0; padding-bottom: 6px; color: var(--muted); font-size: 13px; font-weight: 400; line-height: 27.3px; }
+.cols a, .cols span { display: block; color: var(--text-2); font-size: 15px; line-height: 31.5px; transition: color .2s; }
+.cols a:hover { color: var(--fg); }
+.big-logo { padding-top: 96px; }
+.big-logo img { width: 100%; height: auto; opacity: .92; }
+.legal { display: flex; justify-content: space-between; gap: 20px; padding: 28px 0 40px; color: var(--faint); font-size: 13px; }
+.legal a:hover { color: var(--fg); }
+
+/* ---------- Загрузка и свечение курсора ---------- */
+.loader, .loader-accent { position: fixed; inset: 0; display: none; }
+html.is-loading .loader, html.is-loading .loader-accent { display: grid; }
+html.is-loading body { overflow: hidden; }
+.loader { z-index: 101; background: var(--bg); place-items: center; }
+.loader-accent { z-index: 100; background: var(--accent); }
+.loader-in { width: min(440px, 72vw); }
+.loader-logo { width: 100%; height: auto; clip-path: inset(0 100% 0 0); }
+.loader-bar { height: 2px; margin-top: 26px; background: var(--line); overflow: hidden; }
+.loader-bar i { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+.loader-meta { display: flex; justify-content: space-between; margin-top: 12px; color: var(--muted); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.cursor-glow { position: fixed; left: 0; top: 0; width: 620px; height: 620px; margin: -310px 0 0 -310px; border-radius: 50%; z-index: 70; pointer-events: none;
+  background: radial-gradient(circle, var(--cg) 0, transparent 62%); mix-blend-mode: var(--cg-blend); opacity: 0; transition: opacity .8s; }
+.cursor-glow.on { opacity: 1; }
+@media (pointer: coarse) { .cursor-glow { display: none; } }
+
+/* ---------- Переключатель версий ---------- */
+.switch { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 85; display: flex; gap: 4px; padding: 5px; border-radius: 999px;
+  background: rgba(22,24,26,.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 14px 40px -14px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.08); }
+.switch a, .switch button { height: 36px; padding: 0 16px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px; color: rgba(255,255,255,.7); font-size: 14px; font-weight: 500; white-space: nowrap; transition: color .2s, background-color .25s; }
+.switch a:hover, .switch button:hover { color: #fff; }
+.switch .on { background: #fff; color: #19191a; }
+.switch .on:hover { color: #19191a; }
+.switch i { width: 10px; height: 10px; border-radius: 50%; border: 1px solid currentColor; }
+.switch .sw-dark i { background: #000; }
+.switch .sw-light i { background: #fff; }
+.switch .sw-ya i { background: var(--accent); border-color: var(--accent); }
+@media (max-width: 640px) { .switch a, .switch button { padding: 0 12px; font-size: 13px; } }
+
+/* ---------- Окно и тост ---------- */
+.toast { position: fixed; left: 50%; bottom: calc(80px + env(safe-area-inset-bottom, 0px)); z-index: 90; transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+  background: var(--toast-bg); color: var(--toast-fg); padding: 14px 22px; border-radius: 28px; font-size: 15px; font-weight: 500; box-shadow: 0 16px 40px -12px rgba(0,0,0,.45);
+  transition: opacity .3s, transform .3s cubic-bezier(.2,.8,.2,1); max-width: calc(100vw - 32px); }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.modal { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; background: rgba(0,0,0,.6); backdrop-filter: blur(6px); }
+.modal[hidden] { display: none !important; }
+.modal-x { z-index: 2; cursor: pointer; transition: border-color .2s, transform .3s; }
+.modal-x:hover { border-color: var(--fg); transform: rotate(90deg); }
+.modal-card { width: min(480px, 100%); background: var(--bg); border: 1px solid var(--line-2); border-radius: 28px; padding: 32px; position: relative; }
+.modal-card h4 { margin: 0 0 8px; font-size: 28px; font-weight: 700; letter-spacing: -.02em; }
+.modal-card p { margin: 0 0 22px; color: var(--muted); }
+.modal-card label { display: block; font-size: 13px; color: var(--muted); margin: 14px 0 6px; }
+.modal-card input { width: 100%; height: 50px; border-radius: 25px; border: 1px solid var(--line-2); background: none; color: var(--fg); font: inherit; padding: 0 20px; outline: 0; }
+.modal-card input:focus { border-color: var(--fg); }
+.modal-card .btn { margin-top: 24px; width: 100%; justify-content: center; }
+.modal-x { position: absolute; right: 18px; top: 18px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line-2); display: grid; place-items: center; }
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 1200px) {
+  .nav { display: none; }
+  .burger { display: inline-flex; }
+  .hero-top { flex-direction: column; align-items: flex-start; gap: 28px; }
+  .hero-aside { width: auto; max-width: 480px; }
+  .cans-scroll { margin-top: 56px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; }
+  .cans-scroll::-webkit-scrollbar { display: none; }
+  .cans { justify-content: flex-start; width: max-content; padding: 0 var(--pad); }
+  .can { scroll-snap-align: center; }
+  .facts { flex-wrap: wrap; padding-block: 24px; }
+  .facts > div { width: calc(50% - 12px); }
+  .about { grid-template-columns: 1fr 1fr; gap: 48px; }
+  .deal { padding: 48px; }
+  .deal-lines { left: auto; right: -120px; opacity: .6; }
+  .deal-cans { left: auto; right: -200px; }
+  .foot-row { flex-direction: column; }
+}
+@media (max-width: 900px) {
+  .cats { grid-template-columns: 1fr 1fr; }
+  .cat.big { aspect-ratio: 648 / 640; grid-row: auto; }
+  .journal { grid-template-columns: 1fr; }
+  .post h4, .post p { max-width: none; }
+  .about { grid-template-columns: 1fr; }
+  .about-photo { max-height: 520px; aspect-ratio: auto; height: 120vw; }
+  .deal { min-height: 0; padding: 40px 28px 340px; }
+  .deal ul { flex-direction: column; gap: 20px; }
+  .deal-cans { left: 50%; right: auto; top: auto; bottom: -190px; transform-origin: 395px 0; transform: translateX(-395px) scale(.62); }
+  .deal-lines { display: none; }
+}
+@media (max-width: 640px) {
+  .header .wrap { height: 64px; }
+  .tools > a, .tools > button.hide-sm { display: none; }
+  .tools { gap: 10px; }
+  .hero { padding-top: 40px; }
+  .facts > div { width: 100%; }
+  .section { padding-top: 96px; }
+  .cats { grid-template-columns: 1fr; }
+  .cat { aspect-ratio: 316 / 300; }
+  .cat.big { grid-column: auto; aspect-ratio: 648 / 720; }
+  .cat h3 { left: 24px; top: 22px; } .cat small { left: 24px; top: 56px; } .chips { left: 24px; right: 24px; bottom: 24px; }
+  .brands { gap: 8px 28px; }
+  .cols { flex-wrap: wrap; gap: 28px 48px; }
+  .footer { margin-top: 110px; }
+  .legal { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+</style>
+<script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem("odea-theme")}catch(e){}var h=location.hash.slice(1);if(h==="light"||h==="dark")t=h;r.dataset.theme=t||r.dataset.theme||"dark";if(!matchMedia("(prefers-reduced-motion: reduce)").matches){r.classList.add("is-loading");window.__odeaSafe=setTimeout(function(){r.classList.remove("is-loading")},8000)}})();</script>
+
+
+<main id="top">
+<div class="stage">
+<header class="header">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="ODEA, на главную"><img src="img/logo.svg" alt="ODEA" width="132" height="32"></a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#catalog">Каталог</a>
+      <a href="#balls">Теннисные мячи</a>
+      <a href="#catalog">Падел</a>
+      <a href="#wholesale">Клубам и тренерам</a>
+      <a href="#journal">Журнал</a>
+    </nav>
+    <div class="tools">
+      <button type="button" class="hide-sm" data-soon="Поиск">Поиск</button>
+      <button type="button" class="hide-sm" data-soon="Личный кабинет">Войти</button>
+      <button type="button" class="cart" id="cartBtn">Корзина <span class="badge" id="cartCount">2</span></button>
+    </div>
+  </div>
+</header>
+  <section class="hero">
+    <div class="intro-word" aria-hidden="true"><span>PLAY TO WIN!</span></div>
+    <div class="scroll-hint" aria-hidden="true"><span>Листайте</span><i></i></div>
+    <div class="wrap hero-top">
+      <h1 aria-label="Профессиональный инвентарь для тенниса и падела">
+        <span class="ln"><span>Профессиональный</span></span>
+        <span class="ln"><span>инвентарь</span></span>
+        <span class="ln"><span>для тенниса и падела</span></span>
+      </h1>
+      <div class="hero-aside">
+        <p>Мячи для тенниса и падела оптом и в розницу. Ими играют и любители, и участники турниров ITF.</p>
+        <div class="btns">
+          <a class="btn btn-accent" href="#balls">Выбрать мяч</a>
+          <a class="btn btn-ghost" href="#wholesale">Купить оптом</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="cans-scroll" id="balls">
+      <div class="cans">
+        <button type="button" class="can" style="--glow:#b98a3a;--tick:#c9a45c" data-name="ELITE">
+          <span class="can-vis"><span class="can-glow"></span><img class="can-img" src="img/can-elite.webp" alt="Банка мячей ODEA Elite" width="151" height="430"><span class="can-shadow"></span></span>
+          <span class="can-info"><span class="can-tick"></span><h3>ELITE</h3><p>All Court, 3 мяча</p><span class="price"><b>790 ₽</b><s>2 190 ₽</s></span><span class="can-add" aria-hidden="true">+</span></span>
+        </button>
+        <button type="button" class="can" style="--glow:#1e5bff;--tick:#2f6bff" data-name="PASSION TOUR">
+          <span class="can-vis"><span class="can-glow"></span><img class="can-img" src="img/can-passion-tour.webp" alt="Банка мячей ODEA Passion Tour" width="151" height="430"><span class="can-shadow"></span></span>
+          <span class="can-info"><span class="can-tick"></span><h3>PASSION TOUR</h3><p>4 мяча в банке</p><span class="price"><b>990 ₽</b><s>1 990 ₽</s></span><span class="can-add" aria-hidden="true">+</span></span>
+        </button>
+        <button type="button" class="can" style="--glow:#1fa544;--tick:#2db84b" data-name="SPEED">
+          <span class="can-vis"><span class="can-glow"></span><img class="can-img" src="img/can-speed.webp" alt="Банка мячей ODEA Speed" width="151" height="430"><span class="can-shadow"></span></span>
+          <span class="can-info"><span class="can-tick"></span><h3>SPEED</h3><p>All Court, 3 мяча</p><span class="price"><b>690 ₽</b><s>1 390 ₽</s></span><span class="can-add" aria-hidden="true">+</span></span>
+        </button>
+        <button type="button" class="can" style="--glow:#e01e22;--tick:#e5262a" data-name="WIN">
+          <span class="can-vis"><span class="can-glow"></span><img class="can-img" src="img/can-win.webp" alt="Банка мячей ODEA Win" width="151" height="430"><span class="can-shadow"></span></span>
+          <span class="can-info"><span class="can-tick"></span><h3>WIN</h3><p>Extra Duty All Court, 4 мяча</p><span class="price"><b>790 ₽</b><s>1 990 ₽</s></span><span class="can-add" aria-hidden="true">+</span></span>
+        </button>
+        <button type="button" class="can" style="--glow:#e07a1c;--tick:#f08a24" data-name="LEGEND">
+          <span class="can-vis"><span class="can-glow"></span><img class="can-img" src="img/can-legend.webp" alt="Банка мячей ODEA Legend" width="151" height="430"><span class="can-shadow"></span></span>
+          <span class="can-info"><span class="can-tick"></span><h3>LEGEND</h3><p>All Court, 3 мяча</p><span class="price"><b>590 ₽</b><s>1 390 ₽</s></span><span class="can-add" aria-hidden="true">+</span></span>
+        </button>
+        <button type="button" class="can" style="--glow:#e8322a;--tick:#e8322a" data-name="PADEL BALL">
+          <span class="can-vis"><span class="can-glow"></span><img class="can-img" src="img/can-padel-ball.webp" alt="Банка мячей ODEA Padel Ball" width="151" height="430"><span class="can-shadow"></span></span>
+          <span class="can-info"><span class="can-tick"></span><h3>PADEL BALL</h3><p>Для падела, 3 мяча</p><span class="price"><b>690 ₽</b><s>1 390 ₽</s></span><span class="can-add" aria-hidden="true">+</span></span>
+        </button>
+      </div>
+    </div>
+  </section>
+</div>
+
+  <div class="wrap">
+    <div class="facts">
+      <div><b>С 1998 года</b><span>производим спортивный инвентарь</span></div>
+      <div><b>Мячи и ракетки</b><span>для тенниса и падела</span></div>
+      <div><b>Коробки по 24 банки</b><span>для клубов и тренеров</span></div>
+      <div><b>Сумки и одежда</b><span>и аксессуары для корта</span></div>
+    </div>
+
+    <section class="section" id="catalog">
+      <div class="sec-head"><h2>Всё для корта</h2><a class="u-link" href="#catalog" data-soon="Каталог">Весь каталог</a></div>
+      <div class="cats">
+        <div class="cat big">
+          <img class="dark-only" src="img/cat-rackets-dark.webp" alt="Ракетки ODEA для тенниса и падела">
+          <img class="light-only" src="img/cat-rackets-light.webp" alt="Ракетки ODEA для тенниса и падела">
+          <h3>Ракетки</h3>
+          <div class="chips"><a class="chip" href="#catalog" data-soon="Теннисные ракетки">Теннис ↗</a><a class="chip" href="#catalog" data-soon="Ракетки для падела">Падел ↗</a></div>
+        </div>
+        <a class="cat" href="#balls">
+          <img class="dark-only" src="img/cat-balls-dark.webp" alt=""><img class="light-only" src="img/cat-balls-light.webp" alt="">
+          <h3>Мячи</h3><small>Для тенниса и падела</small><span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="cat" href="#catalog" data-soon="Сумки и рюкзаки">
+          <img class="dark-only" src="img/cat-bags-dark.webp" alt=""><img class="light-only" src="img/cat-bags-light.webp" alt="">
+          <h3>Сумки и рюкзаки</h3><small>Рюкзаки</small><span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="cat" href="#catalog" data-soon="Одежда">
+          <img class="dark-only" src="img/cat-clothes-dark.webp" alt=""><img class="light-only" src="img/cat-clothes-light.webp" alt="">
+          <h3>Одежда</h3><small>Мужская и женская</small><span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="cat" href="#catalog" data-soon="Аксессуары">
+          <img class="dark-only" src="img/cat-accessories-dark.webp" alt=""><img class="light-only" src="img/cat-accessories-light.webp" alt="">
+          <h3>Аксессуары</h3><small>Корзины для мячей</small><span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section about">
+      <div class="about-photo"><img src="img/about-speed.webp" alt="Банка мячей ODEA Speed"></div>
+      <div>
+        <h3>С 1998 года мы производим спортивный инвентарь для мировых брендов, а под маркой ODEA и для себя.</h3>
+        <p>Мячи ODEA проверяем по тем же стандартам качества, что и заказы для этих компаний:</p>
+        <div class="brands"><span>Wilson</span><span>Babolat</span><span>Dunlop</span><span>Slazenger</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="wholesale">
+      <div class="deal">
+        <svg class="deal-lines" viewBox="0 0 640 500" fill="none" aria-hidden="true"><path d="M60 -10V510M60 250H700M330 -10V510M60 70H700M60 430H700" stroke-width="3" stroke="#fff" stroke-opacity=".32"/></svg>
+        <div class="deal-cans" aria-hidden="true">
+          <div class="deal-can" style="left:128px;top:66px;width:147px;height:420px;--rot:-10deg"><img src="img/can-speed.webp" alt=""></div>
+          <div class="deal-can" style="left:322px;top:15px;width:154px;height:440px;--rot:4deg"><img src="img/can-elite.webp" alt=""></div>
+          <div class="deal-can" style="left:516px;top:48px;width:147px;height:420px;--rot:14deg"><img src="img/can-passion-tour.webp" alt=""></div>
+        </div>
+        <h3>Мячи оптом для клубов и тренеров</h3>
+        <ul>
+          <li><b>Теннисные мячи</b><span>коробка 24 банки по 3 мяча, от 13 990 ₽</span></li>
+          <li><b>Мячи для падела</b><span>коробка 24 банки по 3 мяча, от 11 990 ₽</span></li>
+        </ul>
+        <button type="button" class="btn" id="dealBtn">Обсудить сотрудничество</button>
+      </div>
+    </section>
+
+    <section class="section" id="journal">
+      <div class="sec-head"><h2>Журнал</h2><a class="u-link" href="#journal" data-soon="Журнал">Все статьи</a></div>
+      <div class="journal">
+        <a class="post-main" href="#journal" data-soon="Статья">
+          <div class="ph"><img src="img/journal-main.webp" alt="Банки мячей ODEA на теннисном корте"></div>
+          <span class="date">26 июля</span>
+          <h4>Как выбрать теннисные мячи: полное руководство</h4>
+          <p>Какой мяч брать для харда, какой для грунта и как выбрать его под свой уровень игры.</p>
+        </a>
+        <div class="posts">
+          <a class="post" href="#journal" data-soon="Статья"><span class="date">3 августа</span><h4>Намотка на ракетке: когда менять и какую выбрать</h4><p>Как понять, что намотка износилась, и чем её заменить.</p></a>
+          <a class="post" href="#journal" data-soon="Статья"><span class="date">2 августа</span><h4>Натяжка струн: настройки, которые изменят вашу игру</h4><p>Стрингмастер рассказывает, как натяжка меняет удар.</p></a>
+          <a class="post" href="#journal" data-soon="Статья"><span class="date">31 июля</span><h4>Лучшие теннисные мячи 2026 года</h4><p>Турнирные, клубные и бюджетные: сравнили Dunlop, Wilson, Tecnifibre и Penn.</p></a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-in">
+      <div class="foot-row">
+        <div class="sub">
+          <h5>Подпишитесь на рассылку</h5>
+          <p>Присылаем акции и новости. За подписку даём скидку на следующий заказ.</p>
+          <form id="subForm" novalidate>
+            <input id="subEmail" type="email" placeholder="Ваш e-mail" aria-label="Ваш e-mail" autocomplete="email">
+            <button type="submit">Подписаться</button>
+          </form>
+        </div>
+        <div class="cols">
+          <div><h6>Магазин</h6><a href="#balls">Мячи</a><a href="#catalog">Ракетки</a><a href="#catalog">Сумки</a><a href="#catalog">Одежда</a></div>
+          <div><h6>Покупателям</h6><a href="#top" data-soon="Доставка">Доставка</a><a href="#top" data-soon="Оплата">Оплата</a><a href="#wholesale">Сотрудничество</a><a href="#top" data-soon="Контакты">Контакты</a></div>
+          <div><h6>Связаться</h6><span>8 (915) 311-24-24</span><span>odea-sports@yandex.ru</span></div>
+        </div>
+      </div>
+      <div class="big-logo"><img src="img/logo-big.svg" alt="ODEA" width="1312" height="320"></div>
+      <div class="legal"><span>© ODEA, 1998–2026</span><a href="#top" data-soon="Политика конфиденциальности">Политика конфиденциальности</a></div>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button type="button" class="modal-x" id="modalX" aria-label="Закрыть">✕</button>
+    <h4 id="modalTitle">Обсудим опт</h4>
+    <p>Оставьте контакты, менеджер пришлёт прайс для клубов и тренеров.</p>
+    <form id="dealForm" novalidate>
+      <label for="dealName">Имя</label><input id="dealName" autocomplete="name" placeholder="Как к вам обращаться">
+      <label for="dealPhone">Телефон</label><input id="dealPhone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__">
+      <button type="submit" class="btn btn-accent">Отправить заявку</button>
+    </form>
+  </div>
+</div>
+<div class="loader-accent" aria-hidden="true"></div>
+<div class="loader" aria-hidden="true">
+  <div class="loader-in">
+    <img class="loader-logo" src="img/logo.svg" alt="">
+    <div class="loader-bar"><i></i></div>
+    <div class="loader-meta"><span>Play to win!</span><span id="loaderNum">0%</span></div>
+  </div>
+</div>
+<div class="cursor-glow" aria-hidden="true"></div>
+<nav class="switch" aria-label="Версии сайта">
+  <button type="button" class="sw-dark" data-theme-set="dark"><i></i>Тёмная</button>
+  <button type="button" class="sw-light" data-theme-set="light"><i></i>Светлая</button>
+  <a class="sw-ya" href="yandex/"><i></i>Яндекс</a>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  // Тема: по умолчанию тёмная (основной вариант макета), переключатель в шапке
+  // переключатель версий внизу
+  function setTheme(t) { root.dataset.theme = t; try { localStorage.setItem('odea-theme', t); } catch (e) {}
+    document.querySelectorAll('.switch [data-theme-set]').forEach(function (b) { b.classList.toggle('on', b.dataset.themeSet === t); }); }
+  document.querySelectorAll('.switch [data-theme-set]').forEach(function (b) { b.addEventListener('click', function () { setTheme(b.dataset.themeSet); }); });
+  setTheme(root.dataset.theme === 'light' ? 'light' : 'dark');
+  addEventListener('hashchange', function () { var h = location.hash.slice(1); if (h === 'light' || h === 'dark') setTheme(h); });
+
+  var toast = document.getElementById('toast'), tt;
+  function say(msg) { toast.textContent = msg; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('show'); }, 2600); }
+
+  // Корзина
+  var count = 2, badge = document.getElementById('cartCount');
+  document.querySelectorAll('.can').forEach(function (c) {
+    c.addEventListener('click', function () {
+      count++; badge.textContent = count; badge.classList.remove('bump'); void badge.offsetWidth; badge.classList.add('bump');
+      say(c.dataset.name + ' в корзине');
+    });
+  });
+  document.getElementById('cartBtn').addEventListener('click', function () { say('В корзине ' + count + ' ' + (count % 10 === 1 && count % 100 !== 11 ? 'товар' : (count % 10 >= 2 && count % 10 <= 4 && (count % 100 < 10 || count % 100 >= 20) ? 'товара' : 'товаров'))); });
+
+  // Разделы, которых пока нет в демо
+  document.querySelectorAll('[data-soon]').forEach(function (el) {
+    el.addEventListener('click', function (e) { e.preventDefault(); say('«' + el.dataset.soon + '» появится на следующем этапе'); });
+  });
+
+  // Заявка на опт
+  var modal = document.getElementById('modal');
+  function openM() { modal.hidden = false; setTimeout(function () { document.getElementById('dealName').focus(); }, 50); }
+  function closeM() { modal.hidden = true; }
+  document.getElementById('dealBtn').addEventListener('click', openM);
+  document.getElementById('modalX').addEventListener('click', closeM);
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeM(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeM(); });
+  document.getElementById('dealForm').addEventListener('submit', function (e) { e.preventDefault(); closeM(); e.target.reset(); say('Демо-версия: заявка пока никуда не уходит'); });
+  document.getElementById('subForm').addEventListener('submit', function (e) {
+    e.preventDefault(); var v = document.getElementById('subEmail').value.trim();
+    if (!/^\S+@\S+\.\S+$/.test(v)) { say('Проверьте e-mail'); return; }
+    e.target.reset(); say('Демо-версия: подписка пока не сохраняется');
+  });
+
+  // Плавный переход по якорям (с Lenis, если он загрузился)
+  var lenis = null, pinST = null;
+  function goTo(el) {
+    var y = pinST && el.id === 'balls' ? pinST.end : el.getBoundingClientRect().top + scrollY - 24;
+    if (lenis) lenis.scrollTo(y, { duration: 1.4 }); else scrollTo({ top: y, behavior: 'smooth' });
+  }
+  document.querySelectorAll('a[href^="#"]:not([data-soon])').forEach(function (a) {
+    a.addEventListener('click', function (e) { var t = document.querySelector(a.getAttribute('href')); if (!t) return; e.preventDefault(); goTo(t); });
+  });
+
+  // Анимации. Без GSAP или при «меньше движения» страница статична.
+  if (!window.gsap || matchMedia('(prefers-reduced-motion: reduce)').matches) { root.classList.remove('is-loading'); return; }
+  clearTimeout(window.__odeaSafe);
+  gsap.registerPlugin(ScrollTrigger);
+  if (window.Lenis) {
+    lenis = new Lenis({ lerp: .085, smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
+    gsap.ticker.lagSmoothing(0);
+    lenis.stop();
+  }
+  var desktop = matchMedia('(min-width: 1201px)').matches;
+  var vis = gsap.utils.toArray('.can-vis'), cans = gsap.utils.toArray('.can');
+
+  // ---- Сборка первого экрана на скролле (компьютер): строится, когда шрифт и картинки уже на месте ----
+  function buildScroll() {
+  if (desktop) {
+    var hero = document.querySelector('.hero');
+    var mid = (cans.length - 1) / 2;
+    var geo = function (i) {
+      var h = hero.getBoundingClientRect(), c = cans[i].getBoundingClientRect(), d = i - mid, ox = gsap.getProperty('.cans', 'x') || 0;
+      var sp = Math.min(250, innerWidth / 6.6);
+      return {
+        x: h.left + h.width / 2 + d * sp - (c.left - ox + 108),
+        y: h.top + (innerHeight - 80) / 2 + 20 - (c.top + 236) + d * d * 16
+      };
+    };
+    var st = gsap.timeline({ scrollTrigger: { trigger: '.stage', start: 'top top', end: '+=140%', scrub: .6, pin: true, invalidateOnRefresh: true } });
+    pinST = st.scrollTrigger;
+    st.fromTo(vis, {
+        x: function (i) { return geo(i).x; }, y: function (i) { return geo(i).y; },
+        rotation: function (i) { return (i - mid) * 7; }, scale: function (i) { return 1.2 - Math.abs(i - mid) * .07; }
+      }, { x: 0, y: 0, rotation: 0, scale: 1, duration: 1, ease: 'power2.out', stagger: { each: .025, from: 'center' } }, 0)
+      .fromTo('.intro-word', { opacity: 1, scale: 1 }, { opacity: 0, scale: 1.3, duration: .55, ease: 'power2.in' }, 0)
+      .fromTo('.scroll-hint', { opacity: 1 }, { opacity: 0, duration: .12 }, 0)
+      .fromTo('.can-glow', { scale: .55 }, { scale: 1, duration: .9, ease: 'power2.out' }, .2)
+      .fromTo('.hero h1 .ln > span', { yPercent: 115 }, { yPercent: 0, duration: .45, stagger: .07, ease: 'power3.out' }, .5)
+      .fromTo('.hero-aside', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .4, ease: 'power2.out' }, .65)
+      .fromTo('.can-info', { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: .35, stagger: .04, ease: 'power2.out' }, .8)
+      .fromTo('.can-tick', { width: 0 }, { width: 28, duration: .3, stagger: .04 }, .95)
+      .to({}, { duration: .15 });
+    // банки чуть «следят» за мышкой
+    var qx = gsap.quickTo('.cans', 'x', { duration: 1.2, ease: 'power3.out' });
+    hero.addEventListener('mousemove', function (e) { qx((e.clientX / innerWidth - .5) * -18); });
+    hero.addEventListener('mouseleave', function () { qx(0); });
+  }
+  }
+
+  // ---- Прелоадер ----
+  var logo = document.querySelector('.loader-logo'), bar = document.querySelector('.loader-bar i'), num = document.getElementById('loaderNum');
+  gsap.set('.loader, .loader-accent', { clipPath: 'inset(0% 0% 0% 0%)' });
+  var prog = { v: 0 };
+  var counted = gsap.to(prog, { v: 1, duration: 1.7, ease: 'power2.inOut', onUpdate: function () {
+    logo.style.clipPath = 'inset(0 ' + ((1 - prog.v) * 100).toFixed(2) + '% 0 0)';
+    bar.style.transform = 'scaleX(' + prog.v + ')';
+    num.textContent = Math.round(prog.v * 100) + '%';
+  } });
+  var loaded = Promise.race([
+    Promise.all(gsap.utils.toArray('.can-img').map(function (im) {
+      return im.complete ? 1 : new Promise(function (r) { im.addEventListener('load', r); im.addEventListener('error', r); });
+    })),
+    new Promise(function (r) { setTimeout(r, 3000); })
+  ]);
+  Promise.all([counted.then(), loaded, Promise.race([document.fonts ? document.fonts.ready : 1, new Promise(function (r) { setTimeout(r, 2500); })])]).then(function () {
+    buildScroll(); ScrollTrigger.refresh();
+    var out = gsap.timeline({ onComplete: function () {
+      root.classList.remove('is-loading'); gsap.set('.loader, .loader-accent', { clearProps: 'all' });
+      if (lenis) lenis.start();
+    } });
+    out.to('.loader-in', { y: -24, opacity: 0, duration: .45, ease: 'power2.in' })
+       .to('.loader', { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.05, ease: 'expo.inOut' }, '-=.05')
+       .to('.loader-accent', { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.05, ease: 'expo.inOut' }, '-=.85')
+       .add(entrance(), '-=.75');
+  });
+
+  // ---- Появление после загрузки ----
+  function entrance() {
+    var t = gsap.timeline({ defaults: { ease: 'expo.out' } });
+    t.from('.header .wrap > *', { y: -16, opacity: 0, duration: .9, stagger: .07 }, 0)
+     .from('.can-img', { y: 170, opacity: 0, duration: 1.5, clearProps: 'transform,opacity' }, .05)
+     .from('.can-shadow', { scaleX: 0, opacity: 0, duration: 1.2, clearProps: 'transform,opacity' }, .3);
+    if (desktop) {
+      t.from('.intro-word span', { yPercent: 45, opacity: 0, duration: 1.6 }, .1)
+       .from('.scroll-hint span, .scroll-hint i', { opacity: 0, y: 10, duration: .8, stagger: .1 }, .9);
+    } else {
+      t.from('.hero h1 .ln > span', { yPercent: 115, duration: 1.2, stagger: .09 }, .1)
+       .from('.hero-aside', { y: 24, opacity: 0, duration: 1 }, .45)
+       .from('.can-info', { y: 24, opacity: 0, duration: .9, stagger: .06 }, .6);
+    }
+    return t;
+  }
+
+  // ---- «Дыхание» подсветки банок ----
+  gsap.utils.toArray('.can-glow').forEach(function (g, i) {
+    gsap.to(g, { yPercent: -5, duration: 2.6 + i * .2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+  });
+
+  // ---- Мягкое свечение за курсором ----
+  var glow = document.querySelector('.cursor-glow');
+  if (matchMedia('(pointer: fine)').matches) {
+    var gx = gsap.quickTo(glow, 'x', { duration: .9, ease: 'power3.out' }), gy = gsap.quickTo(glow, 'y', { duration: .9, ease: 'power3.out' });
+    addEventListener('mousemove', function (e) { gx(e.clientX); gy(e.clientY); glow.classList.add('on'); }, { passive: true });
+    document.addEventListener('mouseleave', function () { glow.classList.remove('on'); });
+  }
+
+  // ---- Параллакс ниже по странице ----
+  gsap.fromTo('.deal-can', { y: function (i) { return 36 + i * 12; } }, { y: function (i) { return -36 - i * 12; }, ease: 'none',
+    scrollTrigger: { trigger: '.deal', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.fromTo('.deal-lines', { x: 30 }, { x: -30, ease: 'none', scrollTrigger: { trigger: '.deal', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.fromTo('.about-photo img', { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.about', start: 'top bottom', end: 'center center', scrub: true } });
+})();
+</script>
+
+</body>
+</html>
