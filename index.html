@@ -21,7 +21,7 @@
   --accent: #ef5822; --on-accent: #fff; --deal-btn: #000;
   --card-glow: radial-gradient(ellipse 62% 58% at 50% 52%, rgba(255,255,255,.17) 0, rgba(255,255,255,.05) 55%, rgba(255,255,255,0) 75%);
   --can-glow-op: .55; --can-shadow: rgba(0,0,0,.95); --toast-bg: #f2f2f0; --toast-fg: #000;
-  --cg: rgba(239,88,34,.075);
+  --cg: rgba(239,88,34,.2);
   --cat-bg: radial-gradient(ellipse 62% 58% at 50% 52%, #fcfcfd 0, #f1f3f5 55%, #e7eaed 75%); --cat-big-bg: #e7eaed;
   --font: "Geologica", "Segoe UI", system-ui, -apple-system, sans-serif;
   --pad: clamp(20px, 4.45vw, 64px);
@@ -31,13 +31,13 @@
   --bg: #fff; --fg: #0f1012; --text-2: #5a6066; --muted: #6e747a; --muted-2: #6e747a; --faint: #a3a8ad;
   --brand-mute: #7d838a; --placeholder: #8a9096; --line: #e4e6e9; --line-2: #d5d8dc; --line-3: #c9cdd2;
   --card: #eef0f2; --card-sub: #6e747a; --chip-bg: #0f1012; --chip-fg: #fff; --card-glow: none;
-  --can-glow-op: 0; --can-shadow: rgba(0,0,0,.28); --toast-bg: #0f1012; --toast-fg: #fff; --cg: rgba(239,88,34,.05); --cat-bg: #eef0f2; --cat-big-bg: #eef0f2; color-scheme: light;
+  --can-glow-op: 0; --can-shadow: rgba(0,0,0,.28); --toast-bg: #0f1012; --toast-fg: #fff; --cg: rgba(239,88,34,.12); --cat-bg: #eef0f2; --cat-big-bg: #eef0f2; color-scheme: light;
 } }
 :root[data-theme="light"] {
   --bg: #fff; --fg: #0f1012; --text-2: #5a6066; --muted: #6e747a; --muted-2: #6e747a; --faint: #a3a8ad;
   --brand-mute: #7d838a; --placeholder: #8a9096; --line: #e4e6e9; --line-2: #d5d8dc; --line-3: #c9cdd2;
   --card: #eef0f2; --card-sub: #6e747a; --chip-bg: #0f1012; --chip-fg: #fff; --card-glow: none;
-  --can-glow-op: 0; --can-shadow: rgba(0,0,0,.28); --toast-bg: #0f1012; --toast-fg: #fff; --cg: rgba(239,88,34,.05); --cat-bg: #eef0f2; --cat-big-bg: #eef0f2; color-scheme: light;
+  --can-glow-op: 0; --can-shadow: rgba(0,0,0,.28); --toast-bg: #0f1012; --toast-fg: #fff; --cg: rgba(239,88,34,.12); --cat-bg: #eef0f2; --cat-big-bg: #eef0f2; color-scheme: light;
 }
 
 * { box-sizing: border-box; }
@@ -223,7 +223,7 @@ html.is-loading body { overflow: hidden; }
 .loader-bar { height: 2px; margin-top: 26px; background: var(--line); overflow: hidden; }
 .loader-bar i { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
 .loader-meta { display: flex; justify-content: space-between; margin-top: 12px; color: var(--muted); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
-.cursor-glow { position: fixed; left: 0; top: 0; width: 620px; height: 620px; margin: -310px 0 0 -310px; border-radius: 50%; z-index: 70; pointer-events: none;
+.cursor-glow { position: fixed; left: 0; top: 0; width: 760px; height: 760px; margin: -380px 0 0 -380px; border-radius: 50%; z-index: -1; pointer-events: none;
   background: radial-gradient(circle, var(--cg) 0, transparent 62%); opacity: 0; transition: opacity .8s; will-change: transform; }
 .cursor-glow.on { opacity: 1; }
 @media (pointer: coarse) { .cursor-glow { display: none; } }
@@ -645,7 +645,7 @@ html.is-loading body { overflow: hidden; }
   var mobile = matchMedia('(max-width: 900px), (pointer: coarse)').matches;
   ScrollTrigger.config({ ignoreMobileResize: true });
   if (window.Lenis && !mobile) {
-    lenis = new Lenis({ lerp: .1, smoothWheel: true, wheelMultiplier: 1 });
+    lenis = new Lenis({ lerp: .075, smoothWheel: true, wheelMultiplier: .9 });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
     gsap.ticker.lagSmoothing(0);
@@ -667,20 +667,20 @@ html.is-loading body { overflow: hidden; }
         y: h.top + (innerHeight - 80) / 2 + 20 - (c.top + 236) + d * d * 16
       };
     };
-    var st = gsap.timeline({ scrollTrigger: { trigger: '.stage', start: 'top top', end: '+=140%', scrub: .6, pin: true, invalidateOnRefresh: true } });
+    // одна непрерывная сцена: всё движется 1:1 за плавным скроллом Lenis, куски идут внахлёст без пауз
+    var st = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.stage', start: 'top top', end: '+=115%', scrub: true, pin: true, invalidateOnRefresh: true } });
     pinST = st.scrollTrigger;
     st.fromTo(vis, {
         x: function (i) { return geo(i).x; }, y: function (i) { return geo(i).y; },
         rotation: function (i) { return (i - mid) * 7; }, scale: function (i) { return 1.2 - Math.abs(i - mid) * .07; }
-      }, { x: 0, y: 0, rotation: 0, scale: 1, duration: 1, ease: 'power2.out', stagger: { each: .025, from: 'center' } }, 0)
-      .fromTo('.intro-word', { opacity: 1, scale: 1 }, { opacity: 0, scale: 1.3, duration: .55, ease: 'power2.in' }, 0)
-      .fromTo('.scroll-hint', { opacity: 1 }, { opacity: 0, duration: .12 }, 0)
-      .fromTo('.can-glow', { scale: .55 }, { scale: 1, duration: .9, ease: 'power2.out' }, .2)
-      .fromTo('.hero h1 .ln > span', { yPercent: 140 }, { yPercent: 0, duration: .45, stagger: .07, ease: 'power3.out' }, .5)
-      .fromTo('.hero-aside', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .4, ease: 'power2.out' }, .65)
-      .fromTo('.can-info', { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: .35, stagger: .04, ease: 'power2.out' }, .8)
-      .fromTo('.can-tick', { width: 0 }, { width: 28, duration: .3, stagger: .04 }, .95)
-      .to({}, { duration: .15 });
+      }, { x: 0, y: 0, rotation: 0, scale: 1, duration: 1, ease: 'sine.out' }, 0)
+      .fromTo('.intro-word', { opacity: 1, scale: 1 }, { opacity: 0, scale: 1.25, duration: .6 }, 0)
+      .fromTo('.scroll-hint', { opacity: 1 }, { opacity: 0, duration: .15 }, 0)
+      .fromTo('.can-glow', { scale: .55 }, { scale: 1, duration: .9, ease: 'sine.out' }, 0)
+      .fromTo('.hero h1 .ln > span', { yPercent: 140 }, { yPercent: 0, duration: .6, stagger: .08, ease: 'sine.out' }, .05)
+      .fromTo('.hero-aside', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .5, ease: 'sine.out' }, .35)
+      .fromTo('.can-info', { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: .45, stagger: .02, ease: 'sine.out' }, .45)
+      .fromTo('.can-tick', { width: 0 }, { width: 28, duration: .4, stagger: .02, ease: 'sine.out' }, .5);
     // банки чуть «следят» за мышкой
     var qx = gsap.quickTo('.cans', 'x', { duration: 1.2, ease: 'power3.out' });
     hero.addEventListener('mousemove', function (e) { qx((e.clientX / innerWidth - .5) * -18); });
