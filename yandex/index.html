@@ -65,7 +65,7 @@ main { padding-top: 8px; }
 .slide-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; z-index: -1; }
 .slide-text { position: absolute; left: 64px; top: 0; bottom: 0; width: 560px; display: flex; flex-direction: column; justify-content: center; }
 .slide h1, .slide h2 { margin: 0; font-size: 54px; line-height: 1.02; font-weight: 700; letter-spacing: -.035em; }
-.ln { display: block; overflow: hidden; padding-bottom: .05em; margin-bottom: -.05em; }
+.ln { display: block; overflow: hidden; padding: .08em 0 .24em; margin: -.08em 0 -.24em; }
 .ln > span { display: block; }
 .ticks { list-style: none; margin: 0; padding: 28px 0 0; display: flex; flex-direction: column; gap: 12px; color: var(--on-dark); font-size: 17px; line-height: 23px; }
 .ticks li { display: flex; gap: 12px; align-items: flex-start; }
@@ -221,7 +221,7 @@ main { padding-top: 8px; }
   .h-icon small { display: none; }
   .h-badge { left: 14px; }
   .hero { height: 560px; }
-  .slide-bg { object-position: 72% center; }
+  .slide-bg { object-position: 90% center; }
   .slide::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(22,24,26,.96) 0%, rgba(22,24,26,.85) 45%, rgba(22,24,26,.1) 80%); z-index: -1; }
   .slide-text { left: 24px; right: 24px; width: auto; justify-content: flex-start; padding-top: 36px; }
   .slide h1, .slide h2 { font-size: 32px; }
@@ -449,11 +449,10 @@ main { padding-top: 8px; }
     gsap.set(b, { zIndex: 2 }); gsap.set(a, { zIndex: 1 });
     var tl = gsap.timeline({ onComplete: function () { a.hidden = true; gsap.set([a, b], { clearProps: 'zIndex,clipPath' }); busy = false; } });
     tl.fromTo(b, { clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0%)', duration: 1, ease: 'expo.inOut' })
-      .fromTo(b.querySelector('.slide-bg'), { scale: 1.15, xPercent: 6 }, { scale: 1, xPercent: 0, duration: 1.4, ease: 'expo.out' }, 0)
-      .to(a.querySelector('.slide-bg'), { xPercent: -8, duration: 1, ease: 'expo.inOut' }, 0)
-      .fromTo(b.querySelectorAll('.ln > span'), { yPercent: 110 }, { yPercent: 0, duration: .9, stagger: .07, ease: 'expo.out' }, .45)
+      .fromTo(b.querySelector('.slide-bg'), { scale: 1.15 }, { scale: 1, duration: 1.4, ease: 'expo.out' }, 0)
+      .fromTo(b.querySelectorAll('.ln > span'), { yPercent: 140 }, { yPercent: 0, duration: .9, stagger: .07, ease: 'expo.out' }, .45)
       .fromTo(b.querySelectorAll('.ticks li, .buy'), { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .7, stagger: .06, ease: 'power3.out' }, .6)
-      .set(a.querySelector('.slide-bg'), { xPercent: 0 });
+      ;
     fill(cur);
   }
   document.getElementById('nextSlide').addEventListener('click', function () { go(cur + 1); });
@@ -537,7 +536,7 @@ main { padding-top: 8px; }
     .from('.topbar .wrap > *, .header .wrap > *', { y: -14, opacity: 0, duration: .8, stagger: .05 })
     .from('.hero', mobile ? { opacity: 0, duration: .8, clearProps: 'opacity' } : { clipPath: 'inset(6% 4% 6% 4% round 24px)', duration: 1.3, ease: 'expo.inOut', clearProps: 'clipPath' }, .1)
     .from(first.querySelector('.slide-bg'), { scale: 1.18, duration: 1.8 }, .1)
-    .from(first.querySelectorAll('.ln > span'), { yPercent: 110, duration: 1, stagger: .08 }, .6)
+    .from(first.querySelectorAll('.ln > span'), { yPercent: 140, duration: 1, stagger: .08 }, .6)
     .from(first.querySelectorAll('.ticks li, .buy'), { y: 18, opacity: 0, duration: .8, stagger: .07 }, .8)
     .from('.dots, .h-arrows', { opacity: 0, duration: .6 }, 1.1)
     .from('.promo', { y: 30, opacity: 0, duration: 1, stagger: .1 }, .9)

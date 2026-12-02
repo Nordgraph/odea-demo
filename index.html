@@ -86,7 +86,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @media (min-width: 1201px) { .hero-top { height: 246px; } }
 .hero-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
 .hero h1 { margin: 0; max-width: 920px; font-weight: 800; font-size: clamp(34px, 8.6vw, 86px); line-height: .95; letter-spacing: -.04em; }
-.hero h1 .ln { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
+.hero h1 .ln { display: block; overflow: hidden; padding: .06em 0 .22em; margin: -.06em 0 -.22em; }
 .hero h1 .ln > span { display: block; }
 .hero-aside { width: 360px; flex: none; padding-bottom: 10px; }
 .hero-aside p { margin: 0; color: var(--text-2); font-size: 17px; line-height: 1.5; }
@@ -603,7 +603,7 @@ html.is-loading body { overflow: hidden; }
       .fromTo('.intro-word', { opacity: 1, scale: 1 }, { opacity: 0, scale: 1.3, duration: .55, ease: 'power2.in' }, 0)
       .fromTo('.scroll-hint', { opacity: 1 }, { opacity: 0, duration: .12 }, 0)
       .fromTo('.can-glow', { scale: .55 }, { scale: 1, duration: .9, ease: 'power2.out' }, .2)
-      .fromTo('.hero h1 .ln > span', { yPercent: 115 }, { yPercent: 0, duration: .45, stagger: .07, ease: 'power3.out' }, .5)
+      .fromTo('.hero h1 .ln > span', { yPercent: 140 }, { yPercent: 0, duration: .45, stagger: .07, ease: 'power3.out' }, .5)
       .fromTo('.hero-aside', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .4, ease: 'power2.out' }, .65)
       .fromTo('.can-info', { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: .35, stagger: .04, ease: 'power2.out' }, .8)
       .fromTo('.can-tick', { width: 0 }, { width: 28, duration: .3, stagger: .04 }, .95)
@@ -652,7 +652,7 @@ html.is-loading body { overflow: hidden; }
       t.from('.intro-word span', { yPercent: 45, opacity: 0, duration: 1.6 }, .1)
        .from('.scroll-hint span, .scroll-hint i', { opacity: 0, y: 10, duration: .8, stagger: .1 }, .9);
     } else {
-      t.from('.hero h1 .ln > span', { yPercent: 115, duration: 1.2, stagger: .09 }, .1)
+      t.from('.hero h1 .ln > span', { yPercent: 140, duration: 1.2, stagger: .09 }, .1)
        .from('.hero-aside', { y: 24, opacity: 0, duration: 1 }, .45)
        .from('.can-info', { y: 24, opacity: 0, duration: .9, stagger: .06 }, .6);
     }
