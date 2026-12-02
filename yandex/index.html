@@ -23,6 +23,10 @@
   color-scheme: light;
 }
 * { box-sizing: border-box; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
 html { scrollbar-width: none; }
 html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.4; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
@@ -40,7 +44,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .topbar nav a { color: var(--muted); transition: color .2s; }
 .topbar nav a:hover { color: var(--ink); }
 .topbar .contacts { display: flex; gap: 24px; white-space: nowrap; }
-.header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: rgba(255,255,255,.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); transition: box-shadow .3s; }
+.header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: #fff; transition: box-shadow .3s; }
 .header.scrolled { box-shadow: 0 8px 24px -16px rgba(25,25,26,.35); }
 .header .wrap { height: 84px; display: flex; align-items: center; gap: 24px; }
 .logo img { width: 120px; height: 29px; }
@@ -82,7 +86,7 @@ main { padding-top: 8px; }
 .dot.done i { transform: none; }
 .h-arrows { position: absolute; right: 32px; top: 452px; display: flex; gap: 8px; z-index: 2; }
 .round { width: 44px; height: 44px; border-radius: 22px; display: grid; place-items: center; transition: background-color .2s, border-color .2s, transform .2s, opacity .2s; }
-.round.glass { background: rgba(0,0,0,.25); border: 1px solid rgba(255,255,255,.3); color: #fff; backdrop-filter: blur(6px); }
+.round.glass { background: rgba(0,0,0,.38); border: 1px solid rgba(255,255,255,.3); color: #fff; }
 .round.glass:hover { background: rgba(0,0,0,.5); }
 .round.line { border: 1px solid var(--line); color: var(--ink); }
 .round.line:hover:not(:disabled) { border-color: var(--ink); }
@@ -185,7 +189,7 @@ main { padding-top: 8px; }
 
 /* ---------- Переключатель версий, тост, летящая банка ---------- */
 .switch { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 80; display: flex; gap: 4px; padding: 5px; border-radius: 999px;
-  background: rgba(22,24,26,.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 14px 40px -14px rgba(0,0,0,.5); }
+  background: rgba(22,24,26,.96); box-shadow: 0 14px 40px -14px rgba(0,0,0,.5); }
 .switch a { height: 36px; padding: 0 16px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px; color: rgba(255,255,255,.7); font-size: 14px; font-weight: 500; white-space: nowrap; transition: color .2s, background-color .2s; }
 .switch a:hover { color: #fff; }
 .switch a.on { background: #fff; color: var(--ink); }
@@ -314,11 +318,11 @@ main { padding-top: 8px; }
     <section class="section" id="cats">
       <div class="sec-head"><h2>Категории товаров</h2><a class="more" href="#cats" data-soon="Каталог">Весь каталог <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke-width="1.2" stroke="#6B7076"/></svg></a></div>
       <div class="cats">
-        <a class="cat" href="#balls"><div class="cat-box"><img src="img/cat-balls.webp" alt=""></div><h3>Мячи</h3><p>Для тенниса и падела</p></a>
-        <a class="cat" href="#cats" data-soon="Ракетки"><div class="cat-box"><img class="cover" src="img/cat-rackets.webp" alt=""></div><h3>Ракетки</h3><p>Для тенниса и падела</p></a>
-        <a class="cat" href="#cats" data-soon="Сумки и рюкзаки"><div class="cat-box"><img src="img/cat-bags.webp" alt=""></div><h3>Сумки и рюкзаки</h3><p>Рюкзаки</p></a>
-        <a class="cat" href="#cats" data-soon="Одежда"><div class="cat-box"><img src="img/cat-clothes.webp" alt=""></div><h3>Одежда</h3><p>Мужская и женская</p></a>
-        <a class="cat" href="#cats" data-soon="Аксессуары"><div class="cat-box"><img src="img/cat-accessories.webp" alt=""></div><h3>Аксессуары</h3><p>Корзины для мячей</p></a>
+        <a class="cat" href="#balls"><div class="cat-box"><img loading="lazy" decoding="async" src="img/cat-balls.webp" alt=""></div><h3>Мячи</h3><p>Для тенниса и падела</p></a>
+        <a class="cat" href="#cats" data-soon="Ракетки"><div class="cat-box"><img loading="lazy" decoding="async" class="cover" src="img/cat-rackets.webp" alt=""></div><h3>Ракетки</h3><p>Для тенниса и падела</p></a>
+        <a class="cat" href="#cats" data-soon="Сумки и рюкзаки"><div class="cat-box"><img loading="lazy" decoding="async" src="img/cat-bags.webp" alt=""></div><h3>Сумки и рюкзаки</h3><p>Рюкзаки</p></a>
+        <a class="cat" href="#cats" data-soon="Одежда"><div class="cat-box"><img loading="lazy" decoding="async" src="img/cat-clothes.webp" alt=""></div><h3>Одежда</h3><p>Мужская и женская</p></a>
+        <a class="cat" href="#cats" data-soon="Аксессуары"><div class="cat-box"><img loading="lazy" decoding="async" src="img/cat-accessories.webp" alt=""></div><h3>Аксессуары</h3><p>Корзины для мячей</p></a>
       </div>
     </section>
 
@@ -327,17 +331,17 @@ main { padding-top: 8px; }
         <div class="arrows"><button type="button" class="round line" data-track="prodTrack" data-dir="-1" aria-label="Назад"><svg class="icon" viewBox="0 0 18 18" fill="none"><path d="M11.25 4.5 6.75 9l4.5 4.5" stroke-width="1.35" stroke="#19191A"/></svg></button><button type="button" class="round line" data-track="prodTrack" data-dir="1" aria-label="Вперёд"><svg class="icon" viewBox="0 0 18 18" fill="none"><path d="M6.75 4.5 11.25 9l-4.5 4.5" stroke-width="1.35" stroke="#19191A"/></svg></button></div>
       </div>
       <div class="track" id="prodTrack">
-        <article class="prod"><div class="p-img"><img src="img/can-elite.webp" alt="Банка мячей ODEA Elite"><span class="sale">−64%</span><button type="button" class="fav" aria-label="В избранное"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 15S3.75 11.7 3.75 7.5A3.02 3.02 0 0 1 9 5.55 3.02 3.02 0 0 1 14.25 7.5C14.25 11.7 9 15 9 15Z" stroke-width="1.275" stroke="#19191A"/></svg></button></div>
+        <article class="prod"><div class="p-img"><img loading="lazy" decoding="async" src="img/can-elite.webp" alt="Банка мячей ODEA Elite"><span class="sale">−64%</span><button type="button" class="fav" aria-label="В избранное"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 15S3.75 11.7 3.75 7.5A3.02 3.02 0 0 1 9 5.55 3.02 3.02 0 0 1 14.25 7.5C14.25 11.7 9 15 9 15Z" stroke-width="1.275" stroke="#19191A"/></svg></button></div>
           <div class="p-price"><b>790 ₽</b><s>2 190 ₽</s><span class="deal">Выгодная цена</span></div><h4>Теннисные мячи ODEA ELITE All Court (3 шт в банке)</h4><button type="button" class="to-cart">В корзину</button></article>
-        <article class="prod"><div class="p-img"><img src="img/can-padel-ball.webp" alt="Банка мячей ODEA Padel Ball"><span class="sale">−50%</span><button type="button" class="fav" aria-label="В избранное"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 15S3.75 11.7 3.75 7.5A3.02 3.02 0 0 1 9 5.55 3.02 3.02 0 0 1 14.25 7.5C14.25 11.7 9 15 9 15Z" stroke-width="1.275" stroke="#19191A"/></svg></button></div>
+        <article class="prod"><div class="p-img"><img loading="lazy" decoding="async" src="img/can-padel-ball.webp" alt="Банка мячей ODEA Padel Ball"><span class="sale">−50%</span><button type="button" class="fav" aria-label="В избранное"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 15S3.75 11.7 3.75 7.5A3.02 3.02 0 0 1 9 5.55 3.02 3.02 0 0 1 14.25 7.5C14.25 11.7 9 15 9 15Z" stroke-width="1.275" stroke="#19191A"/></svg></button></div>
           <div class="p-price"><b>690 ₽</b><s>1 390 ₽</s></div><h4>Мячи для падел ODEA PADEL BALL (3 шт в банке)</h4><button type="button" class="to-cart">В корзину</button></article>
-        <article class="prod"><div class="p-img"><img src="img/can-passion-tour.webp" alt="Банка мячей ODEA Passion Tour"><span class="sale">−50%</span><button type="button" class="fav" aria-label="В избранное"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 15S3.75 11.7 3.75 7.5A3.02 3.02 0 0 1 9 5.55 3.02 3.02 0 0 1 14.25 7.5C14.25 11.7 9 15 9 15Z" stroke-width="1.275" stroke="#19191A"/></svg></button></div>
+        <article class="prod"><div class="p-img"><img loading="lazy" decoding="async" src="img/can-passion-tour.webp" alt="Банка мячей ODEA Passion Tour"><span class="sale">−50%</span><button type="button" class="fav" aria-label="В избранное"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 15S3.75 11.7 3.75 7.5A3.02 3.02 0 0 1 9 5.55 3.02 3.02 0 0 1 14.25 7.5C14.25 11.7 9 15 9 15Z" stroke-width="1.275" stroke="#19191A"/></svg></button></div>
           <div class="p-price"><b>990 ₽</b><s>1 990 ₽</s></div><h4>Теннисные мячи ODEA PASSION TOUR (4 шт в банке)</h4><button type="button" class="to-cart">В корзину</button></article>
-        <article class="prod"><div class="p-img"><img src="img/can-speed.webp" alt="Банка мячей ODEA Speed"><span class="sale">−50%</span><button type="button" class="fav" aria-label="В избранное"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 15S3.75 11.7 3.75 7.5A3.02 3.02 0 0 1 9 5.55 3.02 3.02 0 0 1 14.25 7.5C14.25 11.7 9 15 9 15Z" stroke-width="1.275" stroke="#19191A"/></svg></button></div>
+        <article class="prod"><div class="p-img"><img loading="lazy" decoding="async" src="img/can-speed.webp" alt="Банка мячей ODEA Speed"><span class="sale">−50%</span><button type="button" class="fav" aria-label="В избранное"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 15S3.75 11.7 3.75 7.5A3.02 3.02 0 0 1 9 5.55 3.02 3.02 0 0 1 14.25 7.5C14.25 11.7 9 15 9 15Z" stroke-width="1.275" stroke="#19191A"/></svg></button></div>
           <div class="p-price"><b>690 ₽</b><s>1 390 ₽</s></div><h4>Теннисные мячи ODEA SPEED All Court (3 шт в банке)</h4><button type="button" class="to-cart">В корзину</button></article>
-        <article class="prod"><div class="p-img"><img src="img/can-legend.webp" alt="Банка мячей ODEA Legend"><span class="sale">−58%</span><button type="button" class="fav" aria-label="В избранное"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 15S3.75 11.7 3.75 7.5A3.02 3.02 0 0 1 9 5.55 3.02 3.02 0 0 1 14.25 7.5C14.25 11.7 9 15 9 15Z" stroke-width="1.275" stroke="#19191A"/></svg></button></div>
+        <article class="prod"><div class="p-img"><img loading="lazy" decoding="async" src="img/can-legend.webp" alt="Банка мячей ODEA Legend"><span class="sale">−58%</span><button type="button" class="fav" aria-label="В избранное"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 15S3.75 11.7 3.75 7.5A3.02 3.02 0 0 1 9 5.55 3.02 3.02 0 0 1 14.25 7.5C14.25 11.7 9 15 9 15Z" stroke-width="1.275" stroke="#19191A"/></svg></button></div>
           <div class="p-price"><b>590 ₽</b><s>1 390 ₽</s><span class="deal">Выгодная цена</span></div><h4>Мячи для большого тенниса ODEA LEGEND All Court (3 шт в банке)</h4><button type="button" class="to-cart">В корзину</button></article>
-        <article class="prod"><div class="p-img"><img src="img/can-win.webp" alt="Банка мячей ODEA Win"><span class="sale">−60%</span><button type="button" class="fav" aria-label="В избранное"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 15S3.75 11.7 3.75 7.5A3.02 3.02 0 0 1 9 5.55 3.02 3.02 0 0 1 14.25 7.5C14.25 11.7 9 15 9 15Z" stroke-width="1.275" stroke="#19191A"/></svg></button></div>
+        <article class="prod"><div class="p-img"><img loading="lazy" decoding="async" src="img/can-win.webp" alt="Банка мячей ODEA Win"><span class="sale">−60%</span><button type="button" class="fav" aria-label="В избранное"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 15S3.75 11.7 3.75 7.5A3.02 3.02 0 0 1 9 5.55 3.02 3.02 0 0 1 14.25 7.5C14.25 11.7 9 15 9 15Z" stroke-width="1.275" stroke="#19191A"/></svg></button></div>
           <div class="p-price"><b>790 ₽</b><s>1 990 ₽</s><span class="deal">Выгодная цена</span></div><h4>Теннисные мячи ODEA WIN Extra Duty All Court (4 шт в банке)</h4><button type="button" class="to-cart">В корзину</button></article>
       </div>
     </section>
@@ -347,9 +351,9 @@ main { padding-top: 8px; }
         <div class="arrows"><button type="button" class="round line" data-track="postTrack" data-dir="-1" aria-label="Назад"><svg class="icon" viewBox="0 0 18 18" fill="none"><path d="M11.25 4.5 6.75 9l4.5 4.5" stroke-width="1.35" stroke="#19191A"/></svg></button><button type="button" class="round line" data-track="postTrack" data-dir="1" aria-label="Вперёд"><svg class="icon" viewBox="0 0 18 18" fill="none"><path d="M6.75 4.5 11.25 9l-4.5 4.5" stroke-width="1.35" stroke="#19191A"/></svg></button></div>
       </div>
       <div class="posts" id="postTrack">
-        <a class="post" href="#news" data-soon="Статья"><div class="post-img"><img src="img/court-photo.webp" alt="Банки мячей ODEA на теннисном корте"></div><time>26 июля 2026</time><h3>Как выбрать теннисные мячи: полное руководство от ODEA</h3><p>Какие бывают мячи, чем они отличаются и какой взять под свой корт и уровень.</p></a>
-        <a class="post" href="#news" data-soon="Статья"><div class="post-img"><img src="img/post-grip.webp" alt="Инфографика о намотке для теннисной ракетки"></div><time>3 августа 2026</time><h3>Намотка для теннисной ракетки: как заменить и в чём отличие</h3><p>Намотка отвечает за контакт руки с ракеткой, комфорт и контроль удара.</p></a>
-        <a class="post" href="#news" data-soon="Статья"><div class="post-img"><img src="img/post-strings.webp" alt="Инфографика о теннисных струнах и натяжке"></div><time>2 августа 2026</time><h3>Натяжка теннисных струн: настройки, которые изменят вашу игру</h3><p>Стрингмастер рассказывает, почему струны влияют на игру сильнее ракетки.</p></a>
+        <a class="post" href="#news" data-soon="Статья"><div class="post-img"><img loading="lazy" decoding="async" src="img/court-photo.webp" alt="Банки мячей ODEA на теннисном корте"></div><time>26 июля 2026</time><h3>Как выбрать теннисные мячи: полное руководство от ODEA</h3><p>Какие бывают мячи, чем они отличаются и какой взять под свой корт и уровень.</p></a>
+        <a class="post" href="#news" data-soon="Статья"><div class="post-img"><img loading="lazy" decoding="async" src="img/post-grip.webp" alt="Инфографика о намотке для теннисной ракетки"></div><time>3 августа 2026</time><h3>Намотка для теннисной ракетки: как заменить и в чём отличие</h3><p>Намотка отвечает за контакт руки с ракеткой, комфорт и контроль удара.</p></a>
+        <a class="post" href="#news" data-soon="Статья"><div class="post-img"><img loading="lazy" decoding="async" src="img/post-strings.webp" alt="Инфографика о теннисных струнах и натяжке"></div><time>2 августа 2026</time><h3>Натяжка теннисных струн: настройки, которые изменят вашу игру</h3><p>Стрингмастер рассказывает, почему струны влияют на игру сильнее ракетки.</p></a>
       </div>
     </section>
 
@@ -378,7 +382,7 @@ main { padding-top: 8px; }
 <footer class="footer" id="footer">
   <div class="wrap">
     <div class="f-grid">
-      <div><img src="img/logo.svg" alt="ODEA" width="120" height="29"><p>Профессиональный инвентарь для тенниса и падела</p></div>
+      <div><img loading="lazy" decoding="async" src="img/logo.svg" alt="ODEA" width="120" height="29"><p>Профессиональный инвентарь для тенниса и падела</p></div>
       <div><h5>Каталог</h5><a href="#balls">Мячи</a><a href="#cats">Ракетки</a><a href="#cats">Сумки и рюкзаки</a><a href="#cats">Одежда</a><a href="#cats">Аксессуары</a></div>
       <div><h5>Покупателям</h5><a href="#top" data-soon="Оплата">Оплата</a><a href="#top" data-soon="Доставка">Доставка</a><a href="#news">Блог</a><a href="#about">О ODEA</a><a href="#top" data-soon="Сотрудничество">Сотрудничество</a></div>
       <div><h5>Контакты</h5><span>8 (915) 311-24-24</span><span>odea-sports@yandex.ru</span><span>Пн–Пт 10:00–18:00</span><span class="addr">Московская область, Одинцовский г. о., пгт Новоивановское, Можайское шоссе, 166Б</span></div>
@@ -409,7 +413,7 @@ main { padding-top: 8px; }
   if (fx) {
     gsap.registerPlugin(ScrollTrigger);
     ScrollTrigger.config({ ignoreMobileResize: true });
-    if (window.Lenis && !mobile) { lenis = new Lenis({ lerp: .09 }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(function (t) { lenis.raf(t * 1000); }); gsap.ticker.lagSmoothing(0); }
+    if (window.Lenis && !mobile) { lenis = new Lenis({ lerp: .1, smoothWheel: true }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(function (t) { lenis.raf(t * 1000); }); gsap.ticker.lagSmoothing(0); }
   }
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
