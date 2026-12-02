@@ -569,14 +569,16 @@ html.is-loading body { overflow: hidden; }
   if (!window.gsap || matchMedia('(prefers-reduced-motion: reduce)').matches) { root.classList.remove('is-loading'); return; }
   clearTimeout(window.__odeaSafe);
   gsap.registerPlugin(ScrollTrigger);
-  if (window.Lenis) {
+  var mobile = matchMedia('(max-width: 900px), (pointer: coarse)').matches;
+  ScrollTrigger.config({ ignoreMobileResize: true });
+  if (window.Lenis && !mobile) {
     lenis = new Lenis({ lerp: .085, smoothWheel: true });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
     gsap.ticker.lagSmoothing(0);
     lenis.stop();
   }
-  var desktop = matchMedia('(min-width: 1201px)').matches;
+  var desktop = matchMedia('(min-width: 1201px)').matches && !mobile;
   var vis = gsap.utils.toArray('.can-vis'), cans = gsap.utils.toArray('.can');
 
   // ---- Сборка первого экрана на скролле (компьютер): строится, когда шрифт и картинки уже на месте ----
@@ -617,7 +619,7 @@ html.is-loading body { overflow: hidden; }
   var logo = document.querySelector('.loader-logo'), bar = document.querySelector('.loader-bar i'), num = document.getElementById('loaderNum');
   gsap.set('.loader, .loader-accent', { clipPath: 'inset(0% 0% 0% 0%)' });
   var prog = { v: 0 };
-  var counted = gsap.to(prog, { v: 1, duration: 1.7, ease: 'power2.inOut', onUpdate: function () {
+  var counted = gsap.to(prog, { v: 1, duration: mobile ? 1.1 : 1.7, ease: 'power2.inOut', onUpdate: function () {
     logo.style.clipPath = 'inset(0 ' + ((1 - prog.v) * 100).toFixed(2) + '% 0 0)';
     bar.style.transform = 'scaleX(' + prog.v + ')';
     num.textContent = Math.round(prog.v * 100) + '%';
@@ -670,7 +672,8 @@ html.is-loading body { overflow: hidden; }
     document.addEventListener('mouseleave', function () { glow.classList.remove('on'); });
   }
 
-  // ---- Параллакс ниже по странице ----
+  // ---- Параллакс ниже по странице (только компьютер) ----
+  if (mobile) return;
   gsap.fromTo('.deal-can', { y: function (i) { return 36 + i * 12; } }, { y: function (i) { return -36 - i * 12; }, ease: 'none',
     scrollTrigger: { trigger: '.deal', start: 'top bottom', end: 'bottom top', scrub: true } });
   gsap.fromTo('.deal-lines', { x: 30 }, { x: -30, ease: 'none', scrollTrigger: { trigger: '.deal', start: 'top bottom', end: 'bottom top', scrub: true } });
