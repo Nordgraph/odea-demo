@@ -341,7 +341,7 @@ html.is-loading body { overflow: hidden; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
 </style>
-<script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem("odea-theme")}catch(e){}var h=location.hash.slice(1);if(h==="light"||h==="dark")t=h;r.dataset.theme=t||r.dataset.theme||"dark";if(!matchMedia("(prefers-reduced-motion: reduce)").matches){r.classList.add("is-loading");window.__odeaSafe=setTimeout(function(){r.classList.remove("is-loading")},8000)}})();</script>
+<script>(function(){if("scrollRestoration" in history)history.scrollRestoration="manual";scrollTo(0,0);var r=document.documentElement,t=null;try{t=localStorage.getItem("odea-theme")}catch(e){}var h=location.hash.slice(1);if(h==="light"||h==="dark")t=h;r.dataset.theme=t||r.dataset.theme||"dark";if(!matchMedia("(prefers-reduced-motion: reduce)").matches){r.classList.add("is-loading");window.__odeaSafe=setTimeout(function(){r.classList.remove("is-loading")},8000)}})();</script>
 
 
 <main id="top">
@@ -668,7 +668,7 @@ html.is-loading body { overflow: hidden; }
       };
     };
     // одна непрерывная сцена: всё движется 1:1 за плавным скроллом Lenis, куски идут внахлёст без пауз
-    var st = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.stage', start: 'top top', end: '+=115%', scrub: true, pin: true, invalidateOnRefresh: true } });
+    var st = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.stage', start: 'top top', end: '+=55%', scrub: true, pin: true, invalidateOnRefresh: true } });
     pinST = st.scrollTrigger;
     st.fromTo(vis, {
         x: function (i) { return geo(i).x; }, y: function (i) { return geo(i).y; },
@@ -692,7 +692,7 @@ html.is-loading body { overflow: hidden; }
   var logo = document.querySelector('.loader-logo'), bar = document.querySelector('.loader-bar i'), num = document.getElementById('loaderNum');
   gsap.set('.loader, .loader-accent', { clipPath: 'inset(0% 0% 0% 0%)' });
   var prog = { v: 0 };
-  var counted = gsap.to(prog, { v: 1, duration: mobile ? 1.1 : 1.7, ease: 'power2.inOut', onUpdate: function () {
+  var counted = gsap.to(prog, { v: 1, duration: mobile ? .9 : 1.1, ease: 'power2.inOut', onUpdate: function () {
     logo.style.clipPath = 'inset(0 ' + ((1 - prog.v) * 100).toFixed(2) + '% 0 0)';
     bar.style.transform = 'scaleX(' + prog.v + ')';
     num.textContent = Math.round(prog.v * 100) + '%';
@@ -704,23 +704,23 @@ html.is-loading body { overflow: hidden; }
     new Promise(function (r) { setTimeout(r, 3000); })
   ]);
   Promise.all([counted.then(), loaded, Promise.race([document.fonts ? document.fonts.ready : 1, new Promise(function (r) { setTimeout(r, 2500); })])]).then(function () {
-    buildScroll(); ScrollTrigger.refresh();
+    scrollTo(0, 0); buildScroll(); ScrollTrigger.refresh();
     var out = gsap.timeline({ onComplete: function () {
       root.classList.remove('is-loading'); gsap.set('.loader, .loader-accent', { clearProps: 'all' }); dispatchEvent(new Event('odea-ready'));
       if (lenis) lenis.start();
     } });
-    out.to('.loader-in', { y: -24, opacity: 0, duration: .45, ease: 'power2.in' })
-       .to('.loader', { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.05, ease: 'expo.inOut' }, '-=.05')
-       .to('.loader-accent', { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.05, ease: 'expo.inOut' }, '-=.85')
-       .add(entrance(), '-=.75');
+    out.to('.loader-in', { y: -20, opacity: 0, duration: .3, ease: 'power2.in' })
+       .to('.loader', { clipPath: 'inset(0% 0% 100% 0%)', duration: .8, ease: 'expo.inOut' }, '-=.05')
+       .to('.loader-accent', { clipPath: 'inset(0% 0% 100% 0%)', duration: .8, ease: 'expo.inOut' }, '-=.65')
+       .add(entrance(), '-=.6');
   });
 
   // ---- Появление после загрузки ----
   function entrance() {
     var t = gsap.timeline({ defaults: { ease: 'expo.out' } });
     t.from('.header .wrap > *', { y: -16, opacity: 0, duration: .9, stagger: .07 }, 0)
-     .from('.can-img', { y: 170, opacity: 0, duration: 1.5, clearProps: 'transform,opacity' }, .05)
-     .from('.can-shadow', { scaleX: 0, opacity: 0, duration: 1.2, clearProps: 'transform,opacity' }, .3);
+     .from('.can-img', { y: 90, opacity: 0, duration: .9, clearProps: 'transform,opacity' }, 0)
+     .from('.can-shadow', { scaleX: 0, opacity: 0, duration: .8, clearProps: 'transform,opacity' }, .15);
     if (desktop) {
       t.from('.intro-word span', { yPercent: 45, opacity: 0, duration: 1.6 }, .1)
        .from('.scroll-hint span, .scroll-hint i', { opacity: 0, y: 10, duration: .8, stagger: .1 }, .9);
